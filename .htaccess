@@ -1,0 +1,16 @@
+# Talisay City College Treasury System - Apache rules (requires mod_rewrite, on by default in XAMPP)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Internal folders are never served directly
+    RewriteRule ^(app|config|database|routes|storage|tests)(/|$) - [F,L]
+
+    # Real files (CSS, JS, images) are served as they are
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Everything else goes through the front controller
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
